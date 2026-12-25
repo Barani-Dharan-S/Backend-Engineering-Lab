@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b111b"><title>Backend Engineering Lab</title><meta name="description" content="Interactive Java and Spring Boot production scenario playground"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">B<span>_</span></div><div><strong>Backend Lab</strong><small>ENGINEERING PLAYGROUND</small></div></div>
+  <div class="sideprogress"><div><span>Mastery progress</span><b id="progress-count">0 / 60</b></div><div class="track"><i id="progress-bar"></i></div></div>
+  <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a scenario" aria-label="Find a scenario"></label>
+  <label class="category-filter"><span>Topic</span><select id="category" aria-label="Filter by topic"><option value="">All topics</option></select></label><div class="navcaption">SCENARIO LIBRARY <span id="nav-count"></span></div><nav id="scenario-list" aria-label="Scenario library"></nav>
+  <div class="aside-end"><span class="dot"></span> Browser-based simulator<br><small>All examples use fictional data.</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="crumb">Learning workspace / Production scenarios</span><h1>Backend Engineering Lab</h1></div><button class="secondary" id="theme">☼ Light mode</button></header>
+<section class="hero"><div><div class="overline"><span class="dot"></span> LEARN BY BREAKING THINGS</div><h2>Think like a production engineer.</h2><p>Run a failure, see exactly where it happens, then test the fix. Java, Spring Boot and database scenarios in one interactive lab.</p></div><div class="hero-stats"><div><strong id="total-labs">60</strong><span>Labs</span></div><div><strong id="completed-count">0</strong><span>Mastered</span></div><div><strong id="attempted-count">0</strong><span>Explored</span></div></div></section>
+<section id="lab" aria-labelledby="lab-title">
+<div class="labhead"><div><div class="tags" id="tags"></div><h2 id="lab-title"></h2><p id="description"></p></div><button id="complete" class="secondary">Mark mastered</button></div>
+<div class="tabs" role="tablist" aria-label="Lab sections"><button role="tab" aria-selected="true" data-tab="simulation">Simulator</button><button role="tab" aria-selected="false" data-tab="code">Java & SQL</button><button role="tab" aria-selected="false" data-tab="interview">Interview prep</button></div>
+<div id="simulation" class="pane">
+  <div class="controls panel"><div><div class="fieldlabel">IMPLEMENTATION</div><div class="segmented" id="modes"><button data-mode="unsafe" aria-pressed="true">Failure mode</button><button data-mode="safe" aria-pressed="false">Protected mode</button></div></div><div id="parameters" class="parameters"></div></div>
+  <div class="workgrid">
+  <section class="panel canvas"><div class="paneltop"><div><div class="fieldlabel">LIVE REQUEST FLOW</div><h3>System view</h3></div><span id="step-counter" class="pill">Step 1 / 5</span></div><div id="nodes" class="nodes" aria-live="polite"></div><div class="event-card" id="event"></div><div class="transport"><div><button id="reset" class="secondary" aria-label="Reset simulation">Reset</button><button id="prev" class="secondary">Previous</button></div><div><button id="play" class="primary">▶ Auto play</button><button id="next" class="secondary">Next step</button></div></div><div class="track timeline-progress"><i id="timeline-bar"></i></div></section>
+  <section class="panel inspector"><div class="paneltop"><div><div class="fieldlabel">SYSTEM STATE</div><h3>Live metrics</h3></div><span class="status-dot"></span></div><div id="metrics" class="metrics"></div><div id="result" class="result"></div><h4>Event timeline</h4><ol id="events" class="events"></ol></section>
+  </div>
+  <div class="panel compare" id="compare"></div>
+</div>
+<div id="code" class="pane" hidden><div id="code-content"></div></div>
+<div id="interview" class="pane" hidden><div id="interview-content"></div></div>
+</section>
+<footer>Learning simulation · Not a live Java runtime or production benchmark. Code snippets illustrate the implementation and may omit imports, configuration and domain classes.</footer>
+</main>
+</div>
+<script type="module" src="./app.mjs"></script>
+</body></html>
